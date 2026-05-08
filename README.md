@@ -1,10 +1,11 @@
-<!DOCTYPE html>
+
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SMKN 2 Tembilahan - Sekolah Menengah Kejuruan Negeri 2 Tembilahan</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -13,9 +14,10 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
             line-height: 1.6;
             color: #333;
+            overflow-x: hidden;
         }
 
         /* Header */
@@ -41,7 +43,14 @@
 
         .logo {
             font-size: 1.8rem;
-            font-weight: bold;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
         }
 
         .nav-links {
@@ -53,6 +62,7 @@
         .nav-links a {
             color: white;
             text-decoration: none;
+            font-weight: 500;
             transition: color 0.3s;
         }
 
@@ -60,10 +70,25 @@
             color: #ffd700;
         }
 
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231e3c72" width="1200" height="600"/><text x="600" y="300" font-family="Arial" font-size="40" fill="white" text-anchor="middle" dy=".3em">SMKN 2 TEMBILAHAN</text></svg>');
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231e3c72" width="1200" height="600"/><circle fill="%232a5298" cx="200" cy="150" r="80"/><circle fill="%23ffd700" cx="1000" cy="400" r="60"/><path fill="%2333ccff" d="M300 500Q400 450 500 500Q600 450 700 500Q800 450 900 500"/></svg>');
             background-size: cover;
+            background-position: center;
             height: 100vh;
             display: flex;
             align-items: center;
@@ -76,42 +101,45 @@
         .hero-content h1 {
             font-size: 3.5rem;
             margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
         }
 
         .hero-content p {
             font-size: 1.3rem;
             margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
         }
 
         .cta-button {
             display: inline-block;
             background: #ffd700;
             color: #1e3c72;
-            padding: 1rem 2rem;
+            padding: 15px 30px;
             text-decoration: none;
             border-radius: 50px;
-            font-weight: bold;
-            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
         }
 
         .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(255,215,0,0.4);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.4);
         }
 
-        /* Container */
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 2rem;
         }
 
-        /* Section */
-        section {
-            padding: 5rem 0;
-        }
-
-        .section-title {
+        h2 {
             text-align: center;
             font-size: 2.5rem;
             margin-bottom: 3rem;
@@ -133,10 +161,11 @@
         .card {
             background: white;
             padding: 2.5rem;
-            border-radius: 15px;
+            border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             text-align: center;
             transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
         }
 
         .card:hover {
@@ -146,14 +175,14 @@
 
         .card i {
             font-size: 3rem;
-            color: #1e3c72;
-            margin-bottom: 1rem;
+            color: #ffd700;
+            margin-bottom: 1.5rem;
         }
 
         .card h3 {
             font-size: 1.5rem;
-            margin-bottom: 1rem;
             color: #1e3c72;
+            margin-bottom: 1rem;
         }
 
         /* Jurusan */
@@ -165,11 +194,12 @@
         }
 
         .jurusan-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: white;
-            padding: 2.5rem;
-            border-radius: 20px;
+            padding: 2rem;
+            border-radius: 15px;
             text-align: center;
+            transition: all 0.3s;
             position: relative;
             overflow: hidden;
         }
@@ -177,97 +207,92 @@
         .jurusan-card::before {
             content: '';
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: rgba(255,255,255,0.1);
-            transform: rotate(30deg);
-            transition: transform 0.3s;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
         }
 
         .jurusan-card:hover::before {
-            transform: rotate(30deg) translate(20px, 20px);
+            left: 100%;
+        }
+
+        .jurusan-card:hover {
+            transform: scale(1.05);
+        }
+
+        .jurusan-card i {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
         }
 
         .jurusan-card h3 {
-            font-size: 1.8rem;
+            font-size: 1.4rem;
             margin-bottom: 1rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        .jurusan-card ul {
-            text-align: left;
-            position: relative;
-            z-index: 2;
-            margin-top: 1rem;
-        }
-
-        .jurusan-card li {
-            margin-bottom: 0.5rem;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .jurusan-card li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: #ffd700;
-            font-weight: bold;
-        }
-
-        /* Kontak */
-        .kontak {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-        }
-
-        .kontak-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-
-        .kontak-item {
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .kontak-item i {
-            font-size: 3rem;
-            color: #ffd700;
-            margin-bottom: 1rem;
-        }
-
-        .kontak-item a {
-            color: #ffd700;
-            text-decoration: none;
-            font-size: 1.2rem;
         }
 
         /* Footer */
         footer {
-            background: #1a1a1a;
+            background: #1e3c72;
             color: white;
             text-align: center;
-            padding: 2rem 0;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Responsive */
         @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
             .nav-links {
-                display: none;
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: #1e3c72;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                left: 0;
             }
 
             .hero-content h1 {
                 font-size: 2.5rem;
             }
 
-            .section-title {
-                font-size: 2rem;
+            .visi-misi-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -277,22 +302,28 @@
     <header>
         <nav>
             <div class="logo">
-                <i class="fas fa-graduation-cap"></i> SMKN 2 Tembilahan
+                <i class="fas fa-graduation-cap"></i>
+                SMKN 2 Tembilahan
             </div>
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Beranda</a></li>
                 <li><a href="#visi-misi">Visi & Misi</a></li>
                 <li><a href="#jurusan">Jurusan</a></li>
                 <li><a href="#kontak">Kontak</a></li>
             </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </nav>
     </header>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <h1>SMKN 2 Tembilahan</h1>
-            <p>Sekolah Menengah Kejuruan Negeri Terbaik di Tembilahan</p>
+            <h1>Selamat Datang di SMKN 2 Tembilahan</h1>
+            <p>Membangun Masa Depan Melalui Keterampilan Vokasi Unggul</p>
             <a href="#jurusan" class="cta-button">Lihat Jurusan Kami</a>
         </div>
     </section>
@@ -300,121 +331,117 @@
     <!-- Visi Misi -->
     <section id="visi-misi" class="visi-misi">
         <div class="container">
-            <h2 class="section-title">Visi & Misi</h2>
+            <h2><i class="fas fa-eye"></i> Visi & Misi</h2>
             <div class="visi-misi-grid">
                 <div class="card">
-                    <i class="fas fa-eye"></i>
+                    <i class="fas fa-binoculars"></i>
                     <h3>Visi</h3>
-                    <p>"Menjadi sekolah kejuruan unggul yang berwawasan global, berlandaskan iman dan takwa serta berprestasi di tingkat nasional pada tahun 2030."</p>
+                    <p>"Menjadi Pusat Keunggulan Pendidikan Vokasi yang Unggul, Berwawasan Global, dan Berlandaskan Iman serta Takwa kepada Tuhan Yang Maha Esa pada Tahun 2030."</p>
                 </div>
                 <div class="card">
                     <i class="fas fa-bullseye"></i>
                     <h3>Misi</h3>
-                    <ul>
-                        <li>Menyelenggarakan pendidikan yang berorientasi pada kebutuhan industri</li>
-                        <li>Mengembangkan karakter siswa berlandaskan iman dan takwa</li>
-                        <li>Meningkatkan kompetensi guru dan tenaga kependidikan</li>
-                        <li>Membangun kerja sama dengan dunia usaha dan industri</li>
-                        <li>Mengoptimalkan penggunaan sarana dan prasarana</li>
-                    </ul>
+                    <p>1. Menyelenggarakan pendidikan vokasi yang berkualitas dan berstandar internasional.<br>
+                       2. Mengembangkan kompetensi siswa melalui kurikulum yang relevan dengan kebutuhan industri.<br>
+                       3. Menanamkan nilai-nilai agama, moral, dan etika kerja yang tinggi.<br>
+                       4. Membangun kerja sama strategis dengan dunia usaha dan industri.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Jurusan -->
-    <section id="jurusan">
+    <section id="jurusan" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
         <div class="container">
-            <h2 class="section-title">Jurusan Unggulan</h2>
+            <h2 style="color: white;"><i class="fas fa-briefcase"></i> Program Keahlian</h2>
             <div class="jurusan-grid">
                 <div class="jurusan-card">
-                    <h3>Teknik Komputer dan Jaringan</h3>
-                    <ul>
-                        <li>Praktikum 70% - Teori 30%</li>
-                        <li>Berlisensi Cisco Networking Academy</li>
-                        <li>Magang di perusahaan ternama</li>
-                        <li>Sertifikasi kompetensi internasional</li>
-                        <li>Prospek kerja: Network Engineer, IT Support</li>
-                    </ul>
+                    <i class="fas fa-network-wired"></i>
+                    <h3>Teknik Komputer Jaringan<br>& Telekomunikasi</h3>
+                    <p>Ahli dalam jaringan komputer, sistem telekomunikasi, dan keamanan siber.</p>
                 </div>
                 <div class="jurusan-card">
-                    <h3>Rekayasa Perangkat Lunak</h3>
-                    <ul>
-                        <li>Pelatihan pemrograman modern</li>
-                        <li>Proyek aplikasi real</li>
-                        <li>Kerjasama dengan perusahaan IT</li>
-                        <li>Kompetisi programming nasional</li>
-                        <li>Prospek kerja: Software Developer, Web Programmer</li>
-                    </ul>
+                    <i class="fas fa-leaf"></i>
+                    <h3>Teknik Energi Biomassa</h3>
+                    <p>Pengolahan energi terbarukan dari biomassa untuk masa depan berkelanjutan.</p>
                 </div>
                 <div class="jurusan-card">
-                    <h3>Multimedia</h3>
-                    <ul>
-                        <li>Studio desain profesional</li>
-                        <li>Software Adobe Original</li>
-                        <li>Produksi video dan animasi</li>
-                        <li>Portofolio individu siswa</li>
-                        <li>Prospek kerja: Graphic Designer, Video Editor</li>
-                    </ul>
+                    <i class="fas fa-cogs"></i>
+                    <h3>Teknik Pemesinan</h3>
+                    <p>Spesialis mesin perkakas dan manufaktur presisi industri.</p>
                 </div>
                 <div class="jurusan-card">
-                    <h3>Akuntansi dan Keuangan</h3>
-                    <ul>
-                        <li>Software akuntansi MYOB & Accurate</li>
-                        <li>Praktik di Kantor Akuntan Publik</li>
-                        <li>Sertifikasi Brevet Pajak</li>
-                        <li>Lomba akuntansi tingkat nasional</li>
-                        <li>Prospek kerja: Akuntan, Staff Keuangan</li>
-                    </ul>
+                    <i class="fas fa-car"></i>
+                    <h3>Teknik Otomotif</h3>
+                    <p>Teknisi kendaraan bermotor modern dan sistem kendali elektronik.</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Kontak -->
-    <section id="kontak" class="kontak">
-        <div class="container">
-            <h2 class="section-title" style="color: white;">Informasi Kontak</h2>
-            <div class="kontak-grid">
-                <div class="kontak-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <h3>Alamat</h3>
-                    <p>Jl. Jend. Sudirman No. 123<br>Tembilahan, Kab. Indragiri Hilir<br>Riau 29281</p>
+                <div class="jurusan-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Teknik Geomatika</h3>
+                    <p>Ahli pengukuran tanah, pemetaan digital, dan GIS.</p>
                 </div>
-                <div class="kontak-item">
-                    <i class="fas fa-phone"></i>
-                    <h3>Telepon</h3>
-                    <p><a href="tel:+62766812345">(0766) 812345</a><br>
-                    <a href="tel:+628123456789">0812-3456-7890</a></p>
+                <div class="jurusan-card">
+                    <i class="fas fa-drafting-compass"></i>
+                    <h3>Teknik Desain &<br>Permodelan Informasi Bangunan</h3>
+                    <p>Desain arsitektur 3D dan Building Information Modeling (BIM).</p>
                 </div>
-                <div class="kontak-item">
-                    <i class="fas fa-envelope"></i>
-                    <h3>Email</h3>
-                    <p><a href="mailto:info@smkn2tembilahan.sch.id">info@smkn2tembilahan.sch.id</a></p>
+                <div class="jurusan-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Teknik Audio Video</h3>
+                    <p>Produksi multimedia, broadcasting, dan sistem audiovisual.</p>
                 </div>
-                <div class="kontak-item">
-                    <i class="fas fa-globe"></i>
-                    <h3>Media Sosial</h3>
-                    <p>
-                        <a href="#"><i class="fab fa-facebook" style="font-size: 2rem; margin: 0 1rem;"></i></a>
-                        <a href="#"><i class="fab fa-instagram" style="font-size: 2rem; margin: 0 1rem;"></i></a>
-                        <a href="#"><i class="fab fa-youtube" style="font-size: 2rem; margin: 0 1rem;"></i></a>
-                        <a href="#"><i class="fab fa-whatsapp" style="font-size: 2rem; margin: 0 1rem;"></i></a>
-                    </p>
+                <div class="jurusan-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Teknik Instalasi<br>Tenaga Listrik</h3>
+                    <p>Pemasangan dan perawatan sistem kelistrikan industri.</p>
+                </div>
+                <div class="jurusan-card">
+                    <i class="fas fa-motorcycle"></i>
+                    <h3>Teknik Kendaraan Ringan</h3>
+                    <p>Servis dan perawatan sepeda motor serta kendaraan ringan.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer id="kontak">
         <div class="container">
-            <p>&copy; 2024 SMKN 2 Tembilahan. Hak Cipta Dilindungi. <i class="fas fa-heart" style="color: #ff4757;"></i></p>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SMKN 2 Tembilahan</h4>
+                    <p>Sekolah Menengah Kejuruan Negeri 2 Tembilahan berdedikasi mencetak tenaga kerja siap pakai yang berkualitas.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hubungi Kami</h4>
+                    <p><i class="fas fa-phone"></i> (0768) 123456<br>
+                    <i class="fas fa-envelope"></i> info@smkn2tembilahan.sch.id<br>
+                    <i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 2, Tembilahan</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Ikuti Kami</h4>
+                    <div style="font-size: 1.5rem; margin-top: 1rem;">
+                        <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-youtube"></i></a>
+                        <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <p>&copy; 2024 SMKN 2 Tembilahan. All Rights Reserved.</p>
         </div>
     </footer>
 
     <script>
-        // Smooth scrolling untuk navigasi
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -425,11 +452,12 @@
                         block: 'start'
                     });
                 }
+                navLinks.classList.remove('active');
             });
         });
 
-        // Navbar scroll effect
-        window.addEventListener('scroll', function() {
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
             const header = document.querySelector('header');
             if (window.scrollY > 100) {
                 header.style.background = 'rgba(30, 60, 114, 0.95)';
@@ -438,6 +466,28 @@
                 header.style.background = 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)';
                 header.style.backdropFilter = 'none';
             }
+        });
+
+        // Animate cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .jurusan-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
         });
     </script>
 </body>
